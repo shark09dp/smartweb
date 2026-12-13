@@ -1,3 +1,11 @@
+import { Hero } from "@/components/sections/Hero";
+import { ProfileSelector } from "@/components/sections/ProfileSelector";
+
 export default function Home() {
-  return <section className="blueprint min-h-[60vh] bg-ink-950" />;
+  return (
+    <>
+      <Hero />
+      <ProfileSelector />
+    </>
+  );
 }
