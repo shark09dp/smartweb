@@ -1,3 +1,4 @@
+import type { MockupKey } from "./profiles";
 import {
   Calculator,
   CalendarRange,
@@ -30,11 +31,13 @@ export type Module = {
   segments: Segment[];
   status: ModuleStatus;
   upcoming?: string[];
+  mockup?: MockupKey;
 };
 
 export const modules: Module[] = [
   {
     slug: "orcamento-de-obras",
+    mockup: "budget",
     name: "Orçamentos e Composições",
     icon: Calculator,
     group: "Planejamento",
@@ -54,6 +57,7 @@ export const modules: Module[] = [
   },
   {
     slug: "cronograma-fisico-financeiro",
+    mockup: "scurve",
     name: "Cronograma Físico-Financeiro e Curva S",
     icon: CalendarRange,
     group: "Planejamento",
@@ -90,6 +94,7 @@ export const modules: Module[] = [
   },
   {
     slug: "medicoes-e-empreiteiros",
+    mockup: "dashboard",
     name: "Contratos, Empreiteiros e Medições",
     icon: Handshake,
     group: "Execução",
@@ -108,6 +113,7 @@ export const modules: Module[] = [
   },
   {
     slug: "equipe-e-seguranca",
+    mockup: "schedule",
     name: "Equipe, Ponto e Segurança do Trabalho",
     icon: HardHat,
     group: "Execução",
@@ -148,6 +154,7 @@ export const modules: Module[] = [
   },
   {
     slug: "financeiro-e-centros-de-custo",
+    mockup: "cashflow",
     name: "Financeiro e Centros de Custo",
     icon: Wallet,
     group: "Gestão",
@@ -203,6 +210,7 @@ export const modules: Module[] = [
   },
   {
     slug: "arquitetura-e-projetos",
+    mockup: "architecture",
     name: "Arquitetura e Projetos",
     icon: PencilRuler,
     group: "Planejamento",
@@ -238,6 +246,7 @@ export const modules: Module[] = [
   },
   {
     slug: "relatorios-e-dre",
+    mockup: "cashflow",
     name: "Relatórios, DRE e Auditoria",
     icon: BarChart3,
     group: "Gestão",
