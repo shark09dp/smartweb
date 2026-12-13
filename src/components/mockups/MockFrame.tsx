@@ -38,7 +38,7 @@ export function Kpi({ label, value, hint, tone = "neutral" }: { label: string; v
   return (
     <div className="rounded-lg border border-line bg-white p-3">
       <p className="text-[11px] font-medium uppercase tracking-wide text-ink-500">{label}</p>
-      <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-ink-950">{value}</p>
+      <p className="mt-1 whitespace-nowrap text-base font-semibold tabular-nums tracking-tight text-ink-950 sm:text-lg">{value}</p>
       {hint && <p className={cn("mt-0.5 text-[11px]", toneCls)}>{hint}</p>}
     </div>
   );

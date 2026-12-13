@@ -44,9 +44,9 @@ export function DashboardMock() {
             ["Despesas do centro de custo", "R$ 198 mil", 25],
           ].map(([label, val, pct]) => (
             <div key={label as string} className="rounded-lg bg-paper p-2.5">
-              <div className="flex justify-between text-[12px]">
+              <div className="flex justify-between gap-3 text-[12px]">
                 <span className="text-ink-600">{label}</span>
-                <span className="font-mono tabular-nums text-ink-900">{val}</span>
+                <span className="shrink-0 whitespace-nowrap font-mono tabular-nums text-ink-900">{val}</span>
               </div>
               <div className="mt-1.5">
                 <Bar value={pct as number} />

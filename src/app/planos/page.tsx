@@ -36,7 +36,7 @@ export default function PlansPage() {
                 )}
               >
                 {p.highlight && (
-                  <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-0.5 text-xs font-medium text-white">Mais escolhido por construtoras</span>
+                  <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-0.5 text-xs font-medium text-white">Recomendado para construtoras</span>
                 )}
                 <p className={cn("font-mono text-[11px] uppercase tracking-widest", p.highlight ? "text-brand-300" : "text-brand-600")}>{p.tagline}</p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight">{p.name}</h2>

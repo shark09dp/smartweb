@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { LayoutDashboard, CalendarRange, TrendingUp, Wallet, Calculator } from "lucide-react";
 import { Mockup } from "@/components/mockups";
 import type { MockupKey } from "@/content/profiles";
@@ -19,11 +19,14 @@ const tabs: { key: MockupKey; label: string; icon: typeof LayoutDashboard }[] = 
 export function HeroPreview() {
   const [active, setActive] = useState<MockupKey>("dashboard");
   const [auto, setAuto] = useState(true);
+  // a primeira tela já vem visível no HTML; só as trocas animam
+  const [moved, setMoved] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!auto || reduce) return;
     const t = window.setInterval(() => {
+      setMoved(true);
       setActive((cur) => tabs[(tabs.findIndex((x) => x.key === cur) + 1) % tabs.length].key);
     }, 6000);
     return () => window.clearInterval(t);
@@ -42,6 +45,7 @@ export function HeroPreview() {
             onClick={() => {
               setActive(t.key);
               setAuto(false);
+              setMoved(true);
             }}
             className={cn(
               "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
@@ -54,17 +58,14 @@ export function HeroPreview() {
         ))}
       </div>
       <div role="tabpanel" className="relative min-h-[420px]">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={active}
-            initial={reduce ? false : { opacity: 0, y: 10, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
-            transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-          >
-            <Mockup name={active} />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={active}
+          initial={reduce || !moved ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+        >
+          <Mockup name={active} />
+        </motion.div>
       </div>
     </div>
   );
