@@ -13,7 +13,7 @@ Site institucional e de conversão do **Summa ERP**: gestão empresarial, obras 
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha WhatsApp e webhook
+cp .env.example .env.local   # preencha o webhook (WhatsApp já tem padrão)
 npm run dev                  # http://localhost:3000
 ```
 
@@ -34,7 +34,7 @@ src/lib/                 utilitários (site, WhatsApp, SEO)
 
 ## Variáveis de ambiente
 
-Veja `.env.example`. Sem `NEXT_PUBLIC_WHATSAPP_NUMBER` o botão de WhatsApp não aparece. Sem `LEAD_WEBHOOK_URL` o lead é só registrado no log do servidor.
+Veja `.env.example`. O WhatsApp comercial padrão é +55 31 97268-7748 (`src/lib/whatsapp.ts`); `NEXT_PUBLIC_WHATSAPP_NUMBER` o substitui, se definido. Sem `LEAD_WEBHOOK_URL` o lead é só registrado no log do servidor.
 
 ## Conteúdo pendente
 

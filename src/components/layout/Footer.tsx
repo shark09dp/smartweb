@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
 import { solutionsNav } from "@/lib/site";
 import { modules } from "@/content/modules";
+import { whatsappDisplay, whatsappLink } from "@/lib/whatsapp";
 
 async function currentYear() {
   "use cache";
@@ -11,6 +12,7 @@ async function currentYear() {
 
 export async function Footer() {
   const year = await currentYear();
+  const waHref = whatsappLink();
   return (
     <footer className="border-t border-white/10 bg-ink-950 text-ink-400">
       <Container className="grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-5">
@@ -19,6 +21,14 @@ export async function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed">
             Gestão empresarial, obras e projetos de arquitetura num único sistema. Do orçamento ao fluxo de caixa, com margem por obra em tempo real.
           </p>
+          {waHref && (
+            <p className="mt-5 text-sm">
+              <span className="text-ink-500">WhatsApp comercial: </span>
+              <a href={waHref} target="_blank" rel="noopener noreferrer" className="font-medium text-white transition hover:text-brand-300">
+                {whatsappDisplay}
+              </a>
+            </p>
+          )}
         </div>
         <FooterCol title="Soluções" links={solutionsNav.map((s) => ({ label: s.label, href: s.href }))} />
         <FooterCol
