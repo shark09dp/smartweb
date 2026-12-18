@@ -1,13 +1,14 @@
 @import "tailwindcss";
+@import "../components/brand/brand.css";
 
-/* Tokens do Summa ERP: grafite (tinta), concreto (papel), índigo (marca), âmbar (sinalização de obra). */
+/* Tokens do site. As cores de marca (brand-*, navy-*, produtos) vêm de components/brand/brand.css (repositório smart-brand). */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-ink-950: #0b0e13;
-  --color-ink-900: #11151c;
-  --color-ink-800: #1a1f28;
+  --color-ink-950: #0b1120; /* = navy-950 da marca */
+  --color-ink-900: #0f172a; /* = navy-900 */
+  --color-ink-800: #1e293b; /* = navy-800 */
   --color-ink-700: #272d38;
   --color-ink-600: #3f4654;
   --color-ink-500: #636b7a;
@@ -18,17 +19,6 @@
   --color-surface: #ffffff;
   --color-line: #e4e4e0;
   --color-line-dark: #232934;
-
-  --color-brand-50: #eef0ff;
-  --color-brand-100: #e0e3ff;
-  --color-brand-200: #c7d2fe;
-  --color-brand-300: #a5b0fc;
-  --color-brand-400: #818cf8;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-brand-800: #3730a3;
-  --color-brand-900: #312e81;
 
   --color-signal: #f59e0b;
   --color-ok: #16a34a;

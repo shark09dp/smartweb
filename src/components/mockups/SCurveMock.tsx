@@ -25,14 +25,14 @@ export function SCurveMock() {
             <text x={w - 2} y={h - (g / 100) * h - 3} textAnchor="end" className="fill-ink-400 font-mono" fontSize="9">{g}%</text>
           </g>
         ))}
-        <path d={path(planned, w, h, steps)} fill="none" stroke="#a5b0fc" strokeWidth="2.5" strokeDasharray="6 5" />
+        <path d={path(planned, w, h, steps)} fill="none" stroke="#7dd3fc" strokeWidth="2.5" strokeDasharray="6 5" />
         <path d={`${path(actual, w, h, steps)} L${((actual.length - 1) / steps) * w},${h} L0,${h} Z`} fill="url(#sgrad)" />
-        <path d={path(actual, w, h, steps)} fill="none" stroke="#4f46e5" strokeWidth="2.5" />
-        <circle cx={((actual.length - 1) / steps) * w} cy={h - (actual[actual.length - 1] / 100) * h} r="4" fill="#4f46e5" />
+        <path d={path(actual, w, h, steps)} fill="none" stroke="#0284c7" strokeWidth="2.5" />
+        <circle cx={((actual.length - 1) / steps) * w} cy={h - (actual[actual.length - 1] / 100) * h} r="4" fill="#0284c7" />
         <defs>
           <linearGradient id="sgrad" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#4f46e5" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0284c7" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#0284c7" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
